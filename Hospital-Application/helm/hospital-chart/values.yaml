@@ -1,0 +1,25 @@
+replicaCount: 2
+
+image:
+  repository: sahilahmed0029/hospital-app
+  pullPolicy: Always
+  tag: "v1.0.0"
+
+service:
+  type: LoadBalancer
+  port: 80
+
+env:
+  NODE_ENV: "production"
+  PORT: "5000"
+
+secret:
+  ADMIN_USERNAME: "admin"
+  ADMIN_PASSWORD: "adminpassword"
+  SESSION_SECRET: "my-secure-session-secret"
+  MONGO_URI: "mongodb://mongo:27017/hospital"
+
+mongo:
+  image: "mongo:6.0"
+  storage: "5Gi"
+  storageClass: "ebs-sc"

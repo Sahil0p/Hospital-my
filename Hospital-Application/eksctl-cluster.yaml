@@ -1,0 +1,33 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: hospital-cluster
+  region: ap-south-2
+
+# Define VPC with public and private subnets
+vpc:
+  clusterEndpoints:
+    publicAccess:  true
+    privateAccess: true
+
+managedNodeGroups:
+  - name: hospital-workers
+    instanceType: t3.medium
+    minSize: 2
+    maxSize: 4
+    desiredCapacity: 2
+    volumeSize: 20
+    privateNetworking: true
+    iam:
+      withAddonPolicies:
+        ebs: true
+        autoScaler: true
+        cloudWatch: true
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: aws-ebs-csi-driver
+    version: latest
